@@ -33,12 +33,12 @@ const getArtwork = async function (query = "painting") {
         const detailResponse = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${randomId}`);
         const artwork = await detailResponse.json();
 
-        if (!artwork.primaryImage) {
+        if (!artwork.primaryImage && !artwork.primaryImageSmall) {
             throw new Error("No image available");
         }
 
         document.getElementById("artistName").innerText = `${artwork.title} by ${artwork.artistDisplayName || "Unknown Artist"}`;
-        document.getElementById("pictureOfArt").innerHTML = `<img src="${artwork.primaryImageSmall}" alt="${artwork.title}" style="max-width: 100%;">`;
+        document.getElementById("pictureOfArt").innerHTML = `<img src="${artwork}" alt="${artwork.title}" style="max-width: 100%;">`;
 
     } catch (error) {
         console.error("Failed to fetch artwork:", error);
