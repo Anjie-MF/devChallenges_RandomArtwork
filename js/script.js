@@ -38,7 +38,7 @@ const getArtwork = async function (query = "painting") {
             throw new Error("No image available");
         }
         document.getElementById("artistName").innerText = `${artwork.title} by ${artwork.artistDisplayName || "Unknown Artist"}`;
-        document.getElementById("pictureOfArt").innerHTML = `<img src="${imageURL}" alt="${artwork.title}" style="max-width: 100%;">`;
+        document.getElementById("pictureOfArt").innerHTML = `<img src="${imageUrl}" alt="${artwork.title}" style="max-width: 100%;">`;
 
     } catch (error) {
         console.error("Failed to fetch artwork:", error);
