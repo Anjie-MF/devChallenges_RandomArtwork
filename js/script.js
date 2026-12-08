@@ -34,8 +34,8 @@ const getArtwork = async function (query = "painting") {
         const artwork = await detailResponse.json();
 
         const imageUrl = artwork.primaryImageSmall || artwork.primaryImage;
-        if (!artwork.primaryImage && !artwork.primaryImageSmall) {
-            throw new Error("No image available");
+           if (!detailResponse.ok || !imageUrl) {
+            return getArtwork(query);
         }
         document.getElementById("artistName").innerText = `${artwork.title} by ${artwork.artistDisplayName || "Unknown Artist"}`;
         document.getElementById("pictureOfArt").innerHTML = `<img src="${imageUrl}" alt="${artwork.title}" style="max-width: 100%;">`;
