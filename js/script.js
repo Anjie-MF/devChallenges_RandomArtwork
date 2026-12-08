@@ -30,7 +30,7 @@ const getArtwork = async function (query = "painting") {
 
         const randomId = searchData.objectIDs[Math.floor(Math.random() * searchData.objectIDs.length)];
 
-        const detailResponse = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1.1/objects/${randomId}`);
+        const detailResponse = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${randomId}`);
         const artwork = await detailResponse.json();
 
         if (!artwork.primaryImage) {
